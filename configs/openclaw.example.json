@@ -1,0 +1,64 @@
+{
+  "models": {
+    "providers": {
+      "vllm": {
+        "baseUrl": "http://127.0.0.1:8010/v1",
+        "api": "openai-completions",
+        "apiKey": "EMPTY",
+        "models": [
+          {
+            "id": "Qwen/Qwen3-VL-8B-Instruct-FP8",
+            "name": "Qwen3-VL-8B-Instruct-FP8",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "contextWindow": 32768,
+            "maxTokens": 4096
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "vllm/Qwen/Qwen3-VL-8B-Instruct-FP8"
+      },
+      "imageModel": {
+        "primary": "vllm/Qwen/Qwen3-VL-8B-Instruct-FP8"
+      },
+      "workspace": "workspaces/openclaw",
+      "timeoutSeconds": 1800,
+      "sandbox": {
+        "mode": "off"
+      },
+      "compaction": {
+        "mode": "safeguard"
+      }
+    }
+  },
+  "tools": {
+    "allow": [
+      "read",
+      "web_fetch",
+      "exec"
+    ],
+    "fs": {
+      "workspaceOnly": true
+    }
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "skills": {
+    "install": {
+      "nodeManager": "npm"
+    },
+    "entries": {}
+  }
+}

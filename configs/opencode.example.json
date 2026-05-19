@@ -1,0 +1,62 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "share": "disabled",
+  "enabled_providers": [
+    "vllm-local"
+  ],
+  "model": "vllm-local/Qwen/Qwen3-VL-8B-Instruct-FP8",
+  "small_model": "vllm-local/Qwen/Qwen3-VL-8B-Instruct-FP8",
+  "provider": {
+    "vllm-local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Local OpenAI-compatible vLLM",
+      "options": {
+        "baseURL": "http://127.0.0.1:8000/v1",
+        "apiKey": "EMPTY",
+        "timeout": 600000,
+        "chunkTimeout": 120000
+      },
+      "models": {
+        "Qwen/Qwen3-VL-8B-Instruct-FP8": {
+          "name": "Qwen3-VL-8B-Instruct-FP8",
+          "attachment": true,
+          "tool_call": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 90000,
+            "output": 4096
+          }
+        }
+      }
+    }
+  },
+  "permission": {
+    "bash": "allow",
+    "read": "allow",
+    "webfetch": "allow",
+    "websearch": "allow",
+    "skill": {
+      "*": "allow"
+    },
+    "edit": "allow",
+    "write": "allow",
+    "patch": "allow",
+    "multiedit": "allow",
+    "apply_patch": "allow",
+    "grep": "deny",
+    "glob": "deny",
+    "lsp": "deny",
+    "todowrite": "deny",
+    "task": "deny",
+    "question": "deny"
+  }
+}

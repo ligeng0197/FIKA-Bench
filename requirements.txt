@@ -1,0 +1,5 @@
+pillow>=10.0.0
+torch
+transformers>=4.55.0
+accelerate
+qwen-vl-utils>=0.0.10
